@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Noto_Sans_JP, Shippori_Mincho } from 'next/font/google';
+import LenisProvider from '@/providers/LenisProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -15,7 +16,7 @@ const notoSansJp = Noto_Sans_JP({
 });
 
 const shipporiMincho = Shippori_Mincho({
-  weight: ['400', '500', '600', '700'],
+  weight: ['400'],
   preload: false,
   display: 'swap',
   variable: '--font-shippori-mincho-loaded',
@@ -36,7 +37,9 @@ export default function RootLayout({
       lang='ja'
       className={`${inter.variable} ${notoSansJp.variable} ${shipporiMincho.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }

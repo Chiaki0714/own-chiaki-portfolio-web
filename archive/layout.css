@@ -1,0 +1,32 @@
+/* Max-width + page gutter only; sections control their own vertical space. */
+.container,
+.containerNarrow,
+.containerWide,
+.containerUltra {
+  width: min(var(--container-max), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+}
+
+.container {
+  --container-max: var(--container);
+}
+.containerNarrow {
+  --container-max: var(--container-narrow);
+}
+.containerWide {
+  --container-max: var(--container-wide);
+}
+.containerUltra {
+  --container-max: var(--container-ultra);
+}
+
+/* Section padding utilities; use one class per section as appropriate. */
+.section {
+  padding-block: var(--section-padding-md);
+}
+.sectionSmall {
+  padding-block: var(--section-padding-sm);
+}
+.sectionLarge {
+  padding-block: var(--section-padding-lg);
+}

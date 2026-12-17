@@ -1,0 +1,161 @@
+/* =========================
+   Footer
+========================= */
+
+.footer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 120px;
+  padding: 48px 80px;
+
+  background: var(--color-foreground-invert);
+  color: var(--color-foreground-on-invert);
+}
+
+.footer::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 48px;
+
+  border-top: 1px solid var(--color-border-on-invert);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  width: 100%;
+}
+
+.nav {
+  position: relative;
+}
+
+.nav::before {
+  content: '';
+
+  position: absolute;
+  top: -10px;
+  left: 18px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: var(--color-foreground-on-invert);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8, 32px);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.item a {
+  display: inline-block;
+
+  font-family: var(--font-family-latin, Inter, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.08em;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition: opacity 0.3s ease;
+}
+
+.item a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.copyright {
+  flex-shrink: 0;
+
+  font-family: var(--font-family-latin, Inter, sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+
+  color: var(--color-foreground-on-invert-subtle);
+  white-space: nowrap;
+}
+
+/* =========================
+   Hover
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .item a:hover {
+    opacity: 0.6;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (width < 48rem) {
+  .footer {
+    align-items: flex-start;
+
+    min-height: 110px;
+    padding: var(--space-8, 32px) var(--space-8, 32px);
+  }
+
+  .footer::before {
+    left: 20px;
+    right: 20px;
+  }
+
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2, 8px);
+  }
+
+  .nav::before {
+    display: none;
+  }
+
+  .list {
+    gap: var(--space-5, 20px);
+  }
+
+  .item a {
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .copyright {
+    font-size: 11px;
+    line-height: 18px;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .item a {
+    transition: none;
+  }
+}

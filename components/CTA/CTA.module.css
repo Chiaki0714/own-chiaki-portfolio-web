@@ -1,0 +1,230 @@
+/* =========================
+   CTA
+========================= */
+
+.cta {
+  position: relative;
+  height: 566px;
+  padding-block: var(--space-32);
+
+  background: var(--color-surface-invert);
+  color: var(--color-foreground-on-invert);
+
+  overflow: hidden;
+}
+
+.container {
+  height: 100%;
+}
+
+/* =========================
+   Layout
+========================= */
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  height: 100%;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-6), calc(26vw - 11rem), 12.4375rem);
+
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+
+  flex: 0 0 clamp(20rem, 31vw, 24.875rem);
+}
+
+/* =========================
+   Typography
+========================= */
+
+.heading {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.mobileBreak {
+  display: none;
+}
+
+/* =========================
+   Display SVG
+========================= */
+
+.display {
+  display: block;
+  flex: none;
+
+  width: clamp(14.3125rem, calc(36.1905vw + 5.4911rem), 38.0625rem);
+  height: auto;
+  max-width: none;
+
+  pointer-events: none;
+}
+
+/* =========================
+   CTA Button
+========================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--color-surface-strong);
+  color: var(--color-foreground-default);
+
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.desktopButton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.mobileButtonOuter {
+  display: none;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (48rem <= width < 64rem) {
+  .desktopBreak {
+    display: none;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (width < 48rem) {
+  .cta {
+    height: 576px;
+    padding-block: var(--space-24);
+  }
+
+  .inner {
+    justify-content: flex-start;
+    gap: var(--space-4);
+    height: auto;
+  }
+
+  .copy {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-4);
+    row-gap: var(--space-4);
+    align-items: center;
+    width: 100%;
+  }
+
+  .content {
+    display: contents;
+  }
+
+  .heading {
+    grid-column: 1;
+    grid-row: 1;
+
+    height: 120px;
+    padding-block: 22px;
+  }
+
+  .mobileBreak {
+    display: initial;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .display {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: clamp(14.3125rem, calc(36.1905vw + 5.4911rem), 38.0625rem);
+  }
+
+  .body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  .desktopButton {
+    display: none;
+  }
+
+  .mobileButtonOuter {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    padding: var(--space-6) 0 0 var(--space-6);
+  }
+
+  .mobileButtonOuter .button {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* =========================
+   Desktop Fallback
+========================= */
+
+@media (width >= 48rem) and ((hover: none) or (pointer: coarse) or (prefers-reduced-motion: reduce)) {
+  .desktopButton {
+    top: 50%;
+    left: 75%;
+
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

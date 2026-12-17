@@ -22,11 +22,21 @@
 
 /* Section padding utilities; use one class per section as appropriate. */
 .section {
-  padding-block: var(--section-padding);
+  padding-block: var(--section-padding-md);
 }
 .sectionSmall {
   padding-block: var(--section-padding-sm);
 }
 .sectionLarge {
   padding-block: var(--section-padding-lg);
+}
+
+/* Concept already supplies the space above Works. */
+.sectionEndLarge {
+  padding-block-end: var(--section-padding-lg);
+}
+@media (width < 48rem) {
+  .sectionEndLarge {
+    padding-block-end: var(--section-padding-sm);
+  }
 }

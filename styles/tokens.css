@@ -69,7 +69,6 @@
   /* Font Weight */
   --weight-regular: 400;
   --weight-medium: 500;
-  --weight-semibold: 600;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -97,10 +96,11 @@
   --container-ultra: 80rem; /* 1280px */
 
   /* Layout spacing */
-  --page-gutter: var(--space-16);
-  --section-space-sm: clamp(4rem, 3rem + 4vw, 6rem);
-  --section-space-md: clamp(5rem, 3.5rem + 6vw, 8rem);
-  --section-space-lg: clamp(6rem, 4rem + 8vw, 10rem);
+  --radius-full: 9999px;
+  --page-gutter: var(--space-12);
+  --section-padding-sm: clamp(4rem, 3rem + 4vw, 6rem);
+  --section-padding-md: clamp(5rem, 3.5rem + 6vw, 8rem);
+  --section-padding-lg: clamp(6rem, 4rem + 8vw, 10rem);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -134,12 +134,6 @@
     --color-error: #e58a86;
     --color-error-soft: #3a1716;
     --color-on-error: #1a0d0d;
-  }
-}
-
-@media (width < 80rem) {
-  :root {
-    --page-gutter: var(--space-12);
   }
 }
 
