@@ -1,0 +1,163 @@
+/* =========================
+   Button
+========================= */
+
+.button {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--space-6) var(--space-14);
+  overflow: hidden;
+
+  text-align: center;
+  text-decoration: none;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--color-foreground-default);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   Color variants
+========================= */
+
+.default {
+  border-color: var(--color-border-strong);
+  background: transparent;
+}
+
+.invert {
+  border-color: var(--color-surface-invert);
+  background: var(--color-surface-invert);
+  color: var(--color-foreground-on-invert);
+}
+
+.on-invert {
+  border-color: var(--color-border-on-invert);
+  background: transparent;
+  color: var(--color-foreground-on-invert);
+}
+
+/* =========================
+   Liquid Fill
+========================= */
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+  background: var(--color-surface-invert);
+
+  pointer-events: none;
+
+  clip-path: circle(0px at -40px 50%);
+}
+
+.invert .fill,
+.on-invert .fill {
+  background: var(--color-background);
+}
+
+/* =========================
+   Content
+========================= */
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+
+  white-space: nowrap;
+
+  color: inherit;
+}
+
+.label {
+  display: inline-block;
+}
+
+.arrow {
+  display: inline-block;
+
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================
+   Hover Text Overlay
+========================= */
+
+.contentOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  color: var(--color-foreground-on-invert);
+
+  pointer-events: none;
+
+  clip-path: circle(0px at -40px 50%);
+}
+
+.invert .contentOverlay,
+.on-invert .contentOverlay {
+  color: var(--color-foreground-default);
+}
+
+/* =========================
+   Interaction
+========================= */
+
+@media (width >= 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button[data-active='true'] .arrow,
+  .button:focus-visible .arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* =========================
+   Focus / Disabled
+========================= */
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (width < 48rem) {
+  .button {
+    padding: var(--space-5) var(--space-12);
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

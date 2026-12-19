@@ -1,0 +1,40 @@
+.layout {
+  --reveal-shift: 300px;
+
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100svh;
+  overflow: clip;
+
+  background: var(--color-surface-invert);
+}
+.content {
+  position: relative;
+  z-index: 1;
+
+  background: var(--color-background);
+}
+.stage {
+  position: relative;
+
+  background: var(--color-surface-invert);
+}
+.layout[data-reveal] .stage:not(:has(:focus-visible)) {
+  position: sticky;
+  bottom: 0;
+
+  translate: 0 var(--offset, 0px);
+}
+@media (width < 48rem) {
+  .layout {
+    --reveal-shift: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout[data-reveal] .stage:not(:has(:focus-visible)) {
+    position: relative;
+
+    translate: none;
+  }
+}
